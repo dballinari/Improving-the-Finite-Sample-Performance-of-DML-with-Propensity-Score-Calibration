@@ -8,8 +8,8 @@ Calibration".
 
 from importlib.metadata import PackageNotFoundError, version
 
-from dml_calibration.calibration import CALIBRATORS, get_calibrator
-from dml_calibration.estimator import (
+from ps_calibrated_dml.calibration import CALIBRATORS, get_calibrator
+from ps_calibrated_dml.estimator import (
     ATEResult,
     CalibratedDML,
     NuisancePredictions,
@@ -18,7 +18,7 @@ from dml_calibration.estimator import (
 )
 
 try:
-    __version__ = version("dml-calibration")
+    __version__ = version("ps-calibrated-dml")
 except PackageNotFoundError:  # pragma: no cover
     __version__ = "unknown"
 

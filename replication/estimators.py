@@ -1,6 +1,6 @@
 """Comparison of DML with and without propensity score calibration.
 
-Thin wrapper around :mod:`dml_calibration` that estimates the ATE with every
+Thin wrapper around :mod:`ps_calibrated_dml` that estimates the ATE with every
 calibration method on the same cross-fitting splits, as in the paper.
 """
 
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from dml_calibration import CALIBRATORS, aipw_scores, cross_fit_nuisances
+from ps_calibrated_dml import CALIBRATORS, aipw_scores, cross_fit_nuisances
 
 
 def estimate_ate(

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dml-calibration"
+name = "ps-calibrated-dml"
 version = "1.0.0"
 description = "Double/debiased machine learning with propensity score calibration."
 readme = "README.md"
@@ -43,7 +43,7 @@ replication = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/dml_calibration"]
+packages = ["src/ps_calibrated_dml"]
 
 [tool.ruff]
 line-length = 88

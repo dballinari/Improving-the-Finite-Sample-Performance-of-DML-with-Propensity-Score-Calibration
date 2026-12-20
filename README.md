@@ -1,4 +1,4 @@
-# dml-calibration
+# ps-calibrated-dml
 
 Double/debiased machine learning (DML) for the average treatment effect with
 **calibrated propensity scores**, as proposed in the paper "Improving the
@@ -12,7 +12,7 @@ the inverse-propensity weights of the doubly robust (AIPW) score.
 ## Installation
 
 ```bash
-pip install dml-calibration
+pip install ps-calibrated-dml
 ```
 
 ## Usage
@@ -21,7 +21,7 @@ pip install dml-calibration
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
-from dml_calibration import CalibratedDML
+from ps_calibrated_dml import CalibratedDML
 
 rng = np.random.default_rng(0)
 x = rng.normal(size=(2000, 5))

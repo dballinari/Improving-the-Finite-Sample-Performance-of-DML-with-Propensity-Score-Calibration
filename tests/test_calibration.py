@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from dml_calibration.calibration import CALIBRATORS, get_calibrator
-from dml_calibration.constrained_logistic import ConstrainedLogisticRegression
+from ps_calibrated_dml.calibration import CALIBRATORS, get_calibrator
+from ps_calibrated_dml.constrained_logistic import ConstrainedLogisticRegression
 
 
 @pytest.fixture

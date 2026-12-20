@@ -13,7 +13,7 @@ from scipy.stats import norm
 from sklearn.base import clone
 from sklearn.utils import check_random_state
 
-from dml_calibration.calibration import Calibrator, get_calibrator
+from ps_calibrated_dml.calibration import Calibrator, get_calibrator
 
 __all__ = [
     "ATEResult",
@@ -239,7 +239,7 @@ def cross_fit_nuisances(
         Unfitted classifier with a ``predict_proba`` method; it is cloned.
     calibrators : sequence or dict, default=()
         Calibration methods to apply, given by name (see
-        :data:`dml_calibration.calibration.CALIBRATORS`) or as callables. A
+        :data:`ps_calibrated_dml.calibration.CALIBRATORS`) or as callables. A
         dict maps the keys used in the output to the methods.
     n_folds : int, default=2
         Number of cross-fitting folds.
@@ -413,7 +413,7 @@ class CalibratedDML:
         clone of ``model_outcome_treated``.
     calibration : str, callable or None, default="platt_scaling"
         Calibration method for the propensity score: a name from
-        :data:`dml_calibration.calibration.CALIBRATORS`, a callable with the
+        :data:`ps_calibrated_dml.calibration.CALIBRATORS`, a callable with the
         signature ``calibrator(p_cal, w_cal, p_new)``, or ``None`` for the
         standard (uncalibrated) DML estimator.
     normalize_weights : bool, default=False
@@ -448,7 +448,7 @@ class CalibratedDML:
     --------
     >>> import numpy as np
     >>> from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-    >>> from dml_calibration import CalibratedDML
+    >>> from ps_calibrated_dml import CalibratedDML
     >>> rng = np.random.default_rng(0)
     >>> x = rng.normal(size=(1000, 3))
     >>> w = rng.binomial(1, 1 / (1 + np.exp(-x[:, 0])))

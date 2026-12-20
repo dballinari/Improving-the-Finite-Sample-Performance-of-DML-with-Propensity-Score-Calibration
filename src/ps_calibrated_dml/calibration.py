@@ -19,7 +19,7 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.optimize import minimize
 from sklearn.isotonic import IsotonicRegression
 
-from dml_calibration.constrained_logistic import ConstrainedLogisticRegression
+from ps_calibrated_dml.constrained_logistic import ConstrainedLogisticRegression
 
 __all__ = [
     "CALIBRATORS",
