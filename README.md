@@ -1,4 +1,4 @@
-# calibrated-dml
+# dml-calibration
 
 Double/debiased machine learning (DML) for the average treatment effect with
 **calibrated propensity scores**, as proposed in the paper "Improving the
@@ -12,7 +12,7 @@ the inverse-propensity weights of the doubly robust (AIPW) score.
 ## Installation
 
 ```bash
-pip install "calibrated-dml @ git+https://github.com/dballinari/Improving-the-Finite-Sample-Performance-of-DML-with-Propensity-Score-Calibration"
+pip install dml-calibration
 ```
 
 ## Usage
@@ -21,7 +21,7 @@ pip install "calibrated-dml @ git+https://github.com/dballinari/Improving-the-Fi
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
-from calibrated_dml import CalibratedDML
+from dml_calibration import CalibratedDML
 
 rng = np.random.default_rng(0)
 x = rng.normal(size=(2000, 5))
@@ -56,6 +56,12 @@ normalised (Hajek-type) weights, or any callable
 
 The lower-level functions `cross_fit_nuisances` and `aipw_scores` let you
 compare several calibration methods on the same cross-fitting splits.
+
+## Releasing
+
+Bump `version` in `pyproject.toml`, then publish a GitHub release tagged
+`v<version>` (for example `v1.0.0`). The `Release` workflow runs the tests,
+builds the sdist and wheel and uploads them to PyPI via Trusted Publishing.
 
 ## Development
 
