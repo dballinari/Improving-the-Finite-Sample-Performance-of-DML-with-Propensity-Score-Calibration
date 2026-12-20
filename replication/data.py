@@ -3,7 +3,6 @@ Credit: https://github.com/uber/causalml
 """
 
 import numpy as np
-from typing import Tuple
 from scipy.stats import beta
 
 # Define constants
@@ -43,11 +42,9 @@ def simulate_data(mode=1, n=1000, p=5, sigma=1.0):
         5: simulate_extreme_propensity_difficult_baseline,
     }
 
-    assert mode in catalog, "Invalid mode {}. Should be one of {}".format(
-        mode, set(catalog)
-    )
-    assert p >= MIN_COVARIATES, "Number of covariates should be at least {}".format(
-        MIN_COVARIATES
+    assert mode in catalog, f"Invalid mode {mode}. Should be one of {set(catalog)}"
+    assert p >= MIN_COVARIATES, (
+        f"Number of covariates should be at least {MIN_COVARIATES}"
     )
 
     return catalog[mode](n, p, sigma)
@@ -55,7 +52,7 @@ def simulate_data(mode=1, n=1000, p=5, sigma=1.0):
 
 def simulate_nuisance_and_easy_treatment(
     n=1000, p=5, sigma=1.0
-) -> Tuple[
+) -> tuple[
     np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float
 ]:
     """Synthetic data with a difficult nuisance components and an easy treatment effect
@@ -206,7 +203,7 @@ def simulate_unrelated_treatment_control(n=1000, p=5, sigma=1.0):
 
 def simulate_difficult_propensity_easy_baseline(
     n=1000, p=5, sigma=1.0
-) -> Tuple[
+) -> tuple[
     np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float
 ]:
     """Synthetic data with a difficult propensity component, easy baseline and
@@ -243,7 +240,7 @@ def simulate_difficult_propensity_easy_baseline(
 
 def simulate_easy_propensity_easy_baseline(
     n=1000, p=5, sigma=1.0
-) -> Tuple[
+) -> tuple[
     np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float
 ]:
     """Synthetic data with a difficult propensity component, easy baseline and
@@ -279,7 +276,7 @@ def simulate_easy_propensity_easy_baseline(
 
 def simulate_difficult_propensity_difficult_baseline(
     n=1000, p=5, sigma=1.0
-) -> Tuple[
+) -> tuple[
     np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float
 ]:
     """Synthetic data with a difficult propensity component, easy baseline and
@@ -320,7 +317,7 @@ def simulate_difficult_propensity_difficult_baseline(
 
 def simulate_extreme_propensity_difficult_baseline(
     n=1000, p=5, sigma=1.0
-) -> Tuple[
+) -> tuple[
     np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float
 ]:
     """Synthetic data with a difficult propensity component, easy baseline and

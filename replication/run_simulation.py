@@ -3,11 +3,13 @@ from sklearnex import patch_sklearn
 patch_sklearn()
 
 import argparse
-import numpy as np
-from tqdm import tqdm
 import os
 
-from src import data, estimators, models
+import data
+import estimators
+import models
+import numpy as np
+from tqdm import tqdm
 
 # parse arguments
 argparser = argparse.ArgumentParser()

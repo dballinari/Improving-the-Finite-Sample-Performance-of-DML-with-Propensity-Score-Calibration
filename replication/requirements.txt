@@ -5,3 +5,4 @@ scipy==1.14.1
 tqdm==4.65.0
 scikit-learn-intelex==2024.6.0
 venn-abers==1.4.2
+pandas
