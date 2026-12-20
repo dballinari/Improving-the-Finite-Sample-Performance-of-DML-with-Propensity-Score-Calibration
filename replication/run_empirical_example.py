@@ -1,7 +1,9 @@
-import pandas as pd
-import numpy as np
-from src import estimators, models
 import random
+
+import estimators
+import models
+import numpy as np
+import pandas as pd
 
 PATH_TO_ALMP_DATA = "empirical_example\\Data\\1203_ALMP_Data_E_v1.0.0.csv"
 NUM_REP = 10
@@ -100,7 +102,6 @@ index_untreated = df_untreated.index.tolist()
 results = {}
 
 for estimator in ["RandomForest", "GradientBoosting", "Lasso"]:
-
     results_estimator = {}
 
     model_args = {"random_state": RANDOM_STATE}

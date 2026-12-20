@@ -1,20 +1,17 @@
-import numpy as np
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.ensemble import GradientBoostingClassifier
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.linear_model import Lasso
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import PolynomialFeatures
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.model_selection import GridSearchCV
-from sklearn.base import clone
-
-from typing import Tuple, List
 from collections import Counter
 
-from .estimators import _under_sample_majority_treatment
+import numpy as np
+from sklearn.base import clone
+from sklearn.ensemble import (
+    GradientBoostingClassifier,
+    GradientBoostingRegressor,
+    RandomForestClassifier,
+    RandomForestRegressor,
+)
+from sklearn.linear_model import Lasso, LogisticRegression
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
 
 def regression_model(name: str, **kwargs):
@@ -94,7 +91,7 @@ def tune_nuisances(
     n_jobs_cv: int = -1,
     under_sample: bool = False,
     **kwargs,
-) -> Tuple[dict, dict, dict]:
+) -> tuple[dict, dict, dict]:
     if under_sample:
         y, w, x = _under_sample_majority_treatment(y, w, x)
     # find optimal hyperparameters
@@ -140,14 +137,14 @@ def _cv(
     estimator,
     param_grid: dict,
     n_jobs: int = -1,
-) -> Tuple[int, int]:
+) -> tuple[int, int]:
     grid = GridSearchCV(estimator, param_grid, cv=nfolds, n_jobs=n_jobs)
     grid.fit(x, y)
     best = grid.best_params_
     return {k.split("__")[-1]: v for k, v in best.items()}
 
 
-def modes_of_values(list_of_dicts: List[dict]) -> dict:
+def modes_of_values(list_of_dicts: list[dict]) -> dict:
     """
     Given a list of dictionaries, returns the most common value for each key
     """
@@ -156,3 +153,16 @@ def modes_of_values(list_of_dicts: List[dict]) -> dict:
         key: Counter([d[key] for d in list_of_dicts]).most_common(1)[0][0]
         for key in keys
     }
+
+
+def _under_sample_majority_treatment(
+    y: np.ndarray, w: np.ndarray, x: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Under-sample the majority treatment group to balance the groups."""
+    n_treated = int(np.sum(w))
+    n_not_treated = x.shape[0] - n_treated
+    majority = 1 if n_treated > n_not_treated else 0
+    idx = np.where(w == majority)[0]
+    idx = np.random.choice(idx, size=min(n_treated, n_not_treated), replace=False)
+    idx = np.concatenate((idx, np.where(w != majority)[0]))
+    return y[idx], w[idx], x[idx, :]
